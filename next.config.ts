@@ -1,0 +1,14 @@
+import path from 'node:path';
+import type { NextConfig } from 'next';
+
+const nextConfig: NextConfig = {
+    outputFileTracingRoot: path.resolve(__dirname),
+    images: {
+        remotePatterns: [
+            { protocol: 'https', hostname: 'images.unsplash.com' },
+            { protocol: 'https', hostname: 'cdn.sanity.io' },
+        ],
+    },
+};
+
+export default nextConfig;

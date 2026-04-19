@@ -1,0 +1,7 @@
+{
+  "/studio/[[...tool]]/page": "app/studio/[[...tool]]/page.js",
+  "/(site)/listings/page": "app/(site)/listings/page.js",
+  "/(site)/listings/[slug]/page": "app/(site)/listings/[slug]/page.js",
+  "/(site)/page": "app/(site)/page.js",
+  "/(site)/contact/page": "app/(site)/contact/page.js"
+}

@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  /* Premium Blue Color Scheme */
+  --color-brand-navy: #082E6E;
+  /* Deep Blue */
+  --color-brand-gold: #FFFFFF;
+  /* White */
+  --color-brand-bg: #F2F5F9;
+  /* Light Gray/Blueish */
+  --color-brand-surface: #FFFFFF;
+  --color-brand-foreground: #111827;
+  /* Charcoal */
+  --color-brand-muted: rgba(8, 46, 110, 0.7);
+
+  --shadow-multi: rgba(14, 63, 126, 0.04) 0px 0px 0px 1px, rgba(42, 51, 69, 0.04) 0px 1px 1px -0.5px, rgba(42, 51, 70, 0.04) 0px 3px 3px -1.5px, rgba(42, 51, 70, 0.04) 0px 6px 6px -3px, rgba(14, 63, 126, 0.04) 0px 12px 12px -6px, rgba(14, 63, 126, 0.04) 0px 24px 24px -12px;
+}
+
+@layer base {
+  :root {
+    --background: var(--color-brand-bg);
+    --foreground: var(--color-brand-foreground);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    background-image:
+      radial-gradient(circle at 80% 20%, #E3E1E2 0%, transparent 40%),
+      radial-gradient(circle at 20% 80%, #F0EFEA 0%, transparent 50%);
+    background-attachment: fixed;
+    @apply font-sans antialiased text-brand-foreground;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif;
+    letter-spacing: -0.03em;
+  }
+
+  h1 {
+    line-height: 0.95;
+  }
+}
+
+/* Artistic Flair Overrides */
+
+/* Make prominent CTA fills Ink with White text */
+.bg-brand-navy {
+  color: #FFFFFF !important;
+}
+
+.bg-brand-gold {
+  background-color: var(--color-brand-navy) !important;
+  color: #FFFFFF !important;
+  padding: 20px 48px !important;
+}
+
+/* Accent text becomes mutated ink */
+.text-brand-gold {
+  color: var(--color-brand-muted) !important;
+}
+
+.bg-brand-navy.text-brand-gold,
+.bg-brand-navy .text-brand-gold {
+  color: #FFFFFF !important;
+  /* Ensure visibility on dark surfaces */
+}
+
+/* Specific label overrides */
+.tracking-\[0\.3em\] {
+  letter-spacing: 0.4em !important;
+  font-size: 12px !important;
+  color: var(--color-brand-muted) !important;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@keyframes blur-in {
+  0% {
+    filter: blur(12px);
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  100% {
+    filter: blur(0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-blur-in {
+  animation: blur-in 0.8s ease-out forwards;
+}
+
+@keyframes scroll-down {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes scroll-up {
+  0% {
+    transform: translateY(-50%);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.animate-scroll-down {
+  animation: scroll-down 30s linear infinite;
+}
+
+.animate-scroll-up {
+  animation: scroll-up 30s linear infinite;
+}
+
+.pause-on-hover:hover .animate-scroll-down,
+.pause-on-hover:hover .animate-scroll-up {
+  animation-play-state: paused;
+}
+
+/* Custom Page Transition Spinner Overlay */
+#nprogress {
+  pointer-events: none;
+}
+
+#nprogress .bar {
+  display: none !important;
+}
+
+#nprogress .spinner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background-color: var(--color-brand-bg) !important;
+  opacity: 0.8 !important;
+  backdrop-filter: blur(4px) !important;
+  z-index: 99999 !important;
+}
+
+#nprogress .spinner-icon {
+  width: 54px !important;
+  height: 54px !important;
+  border-width: 4px !important;
+  border-style: solid !important;
+  border-color: rgba(46, 64, 54, 0.2) !important;
+  border-top-color: var(--color-brand-navy) !important;
+  border-radius: 50% !important;
+  animation: nprogress-spinner 800ms linear infinite !important;
+}
+
+@keyframes nprogress-spinner {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
